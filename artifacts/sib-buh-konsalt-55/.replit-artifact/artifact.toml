@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/sib-buh-konsalt-55/"
+title = "СибБухКонсалт 55"
+description = "Многостраничный сайт бухгалтерского аутсорсинга и налогового сопровождения для ООО и ИП в Омске: калькулятор обслуживания, тарифы, кейсы и запрос экспресс-аудита."
+version = "1.0.0"
+id = "artifacts/sib-buh-konsalt-55"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/sib-buh-konsalt-55/" ]
+localPort = 18419
+
+[services.development]
+run = "pnpm --filter @workspace/sib-buh-konsalt-55 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sib-buh-konsalt-55", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sib-buh-konsalt-55/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18419"
+BASE_PATH = "/sib-buh-konsalt-55/"
